@@ -1,97 +1,37 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>YARILEAN | Tu tienda online</title>
-<style>
-:root{--yellow:#ffe600;--ink:#202124;--muted:#667085;--line:#e8e9ed;--bg:#f5f6f8;--white:#fff}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink)}
-.top{background:var(--yellow);padding:17px 5%;display:flex;align-items:center;gap:22px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px #00000012}
-.brand{font-size:27px;font-weight:900;letter-spacing:-1.3px;white-space:nowrap}.brand span{font-weight:400}
-.search{display:flex;flex:1;max-width:720px;background:white;border-radius:8px;overflow:hidden;box-shadow:0 1px 3px #0002}
-.search input{border:0;outline:0;padding:14px;width:100%;font-size:15px}.search button{border:0;background:white;padding:0 17px;font-size:19px;cursor:pointer}
-.cartbtn{border:0;background:#202124;color:white;border-radius:8px;padding:12px 16px;font-weight:700;cursor:pointer;white-space:nowrap}
-.subnav{background:#fff;padding:12px 5%;display:flex;gap:22px;overflow:auto;border-bottom:1px solid var(--line);font-size:14px}
-.subnav a{color:#555;text-decoration:none;white-space:nowrap}.subnav a:hover{color:#000}
-main{max-width:1200px;margin:25px auto;padding:0 20px}
-.hero{background:linear-gradient(110deg,#202124,#42464d);border-radius:16px;color:#fff;padding:34px 38px;display:flex;align-items:center;justify-content:space-between;gap:20px;overflow:hidden}
-.hero h1{font-size:clamp(28px,4vw,43px);margin:0 0 10px;letter-spacing:-1px}.hero p{color:#e3e3e3;margin:0 0 20px;font-size:16px}.hero strong{color:var(--yellow)}
-.hero .cta{background:var(--yellow);color:#171717;border:0;border-radius:8px;padding:13px 18px;font-weight:800;cursor:pointer}
-.heroart{font-size:90px;filter:drop-shadow(0 10px 10px #0005)}
-.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0 28px}
-.benefit{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:center}.benefit b{display:block;font-size:14px}.benefit small{color:var(--muted)}
-.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:28px 0 15px}.sectionhead h2{margin:0;font-size:23px}.sectionhead p{margin:4px 0 0;color:var(--muted);font-size:13px}
-.categories{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}.chip{border:1px solid var(--line);background:#fff;border-radius:30px;padding:10px 15px;cursor:pointer;font-weight:600;color:#444}.chip.active,.chip:hover{background:var(--yellow);border-color:var(--yellow);color:#111}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.product{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:transform .15s,box-shadow .15s}.product:hover{transform:translateY(-3px);box-shadow:0 8px 24px #0000000c}
-.photo{height:165px;background:#f0f1f3;display:grid;place-items:center;font-size:65px}
-.pinfo{padding:14px}.tag{font-size:11px;color:#7a6500;background:#fff4a8;padding:5px 8px;border-radius:20px;font-weight:700}.pname{font-size:15px;margin:11px 0 7px;min-height:36px}.price{font-size:22px;font-weight:800}.old{font-size:12px;color:#98a0aa;text-decoration:line-through;margin-left:6px}.shipping{font-size:12px;color:#16834a;margin:7px 0 12px}.add{width:100%;border:0;background:#202124;color:#fff;padding:11px;border-radius:7px;font-weight:700;cursor:pointer}.add:hover{background:#3d4148}
-.empty{grid-column:1/-1;background:#fff;border-radius:12px;padding:35px;text-align:center;color:var(--muted)}
-footer{margin-top:45px;background:#202124;color:#fff;padding:28px 5%;text-align:center}footer b{font-size:20px}footer p{color:#c6c8cc;font-size:13px}
-.overlay{display:none;position:fixed;inset:0;background:#0007;z-index:10;justify-content:flex-end}.overlay.open{display:flex}.drawer{background:#fff;width:min(420px,100%);height:100%;padding:22px;overflow:auto;box-shadow:-5px 0 20px #0002}.drawerhead{display:flex;justify-content:space-between;align-items:center}.drawerhead h2{margin:0}.close{border:0;background:#eee;border-radius:8px;padding:9px 12px;cursor:pointer}.cartline{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:14px 0;font-size:14px}.qty{display:flex;align-items:center;gap:8px}.qty button{border:1px solid var(--line);background:#fff;border-radius:5px;padding:3px 8px;cursor:pointer}.total{font-size:21px;font-weight:800;display:flex;justify-content:space-between;margin:20px 0}.checkout{width:100%;background:var(--yellow);border:0;padding:14px;border-radius:8px;font-weight:800;cursor:pointer}.note{font-size:12px;color:var(--muted);line-height:1.5}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,1fr)}.heroart{font-size:65px}}
-@media(max-width:560px){.top{padding:12px;gap:10px;flex-wrap:wrap}.brand{font-size:23px}.search{order:3;flex-basis:100%;max-width:none}.cartbtn{margin-left:auto;padding:10px 12px}.subnav{padding:11px 13px}.hero{padding:25px 22px}.heroart{font-size:48px}.benefits{grid-template-columns:1fr}.benefit{padding:12px}.grid{gap:10px}.photo{height:125px;font-size:52px}.pinfo{padding:11px}.price{font-size:19px}.sectionhead h2{font-size:20px}}
-</style>
-</head>
-<body>
-<header class="top">
-  <div class="brand">YARILEAN<span>.</span></div>
-  <div class="search"><input id="search" type="search" placeholder="Buscar productos, marcas y más..." aria-label="Buscar productos"><button onclick="renderProducts()" aria-label="Buscar">⌕</button></div>
-  <button class="cartbtn" onclick="openCart()">🛒 Carrito (<span id="cartCount">0</span>)</button>
-</header>
-<nav class="subnav">
-  <a href="#productos">☰ Categorías</a><a href="#productos">Ofertas</a><a href="#productos">Más vendidos</a><a href="#beneficios">Ayuda</a><a href="#footer">Contacto</a>
-</nav>
-<main>
-  <section class="hero">
-    <div><h1>Todo lo que buscas,<br><strong>en un solo lugar.</strong></h1><p>Descubre productos, encuentra ofertas y arma tu carrito.</p><button class="cta" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">EXPLORAR PRODUCTOS →</button></div>
-    <div class="heroart">🛍️</div>
-  </section>
-  <section class="benefits" id="beneficios">
-    <div class="benefit"><span>🚚</span><div><b>Compra con confianza</b><small>Información clara de cada producto</small></div></div>
-    <div class="benefit"><span>💳</span><div><b>Carrito sencillo</b><small>Organiza tus compras fácilmente</small></div></div>
-    <div class="benefit"><span>📱</span><div><b>Desde cualquier dispositivo</b><small>Diseño adaptable a celular y PC</small></div></div>
-  </section>
-  <section id="productos">
-    <div class="sectionhead"><div><h2>Explora nuestros productos</h2><p>Encuentra algo que te guste.</p></div></div>
-    <div class="categories" id="categories"></div>
-    <div class="grid" id="productGrid"></div>
-  </section>
-</main>
-<footer id="footer"><b>YARILEAN</b><p>Tu tienda online · Hecha para descubrir de todo.</p><p>Esta es una demostración: los productos y precios son de ejemplo. Todavía no procesa pagos ni pedidos reales.</p></footer>
-<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()">
- <aside class="drawer">
-  <div class="drawerhead"><h2>Tu carrito 🛒</h2><button class="close" onclick="closeCart()">Cerrar ✕</button></div>
-  <div id="cartItems"></div>
-  <div class="total"><span>Total</span><span id="cartTotal">$0</span></div>
-  <button class="checkout" onclick="alert('Esta tienda es una demostración. Para recibir pagos reales hay que configurar un medio de pago y los datos del vendedor.')">Continuar</button>
-  <p class="note">El botón de continuar es demostrativo. No se realizará ningún cobro.</p>
- </aside>
-</div>
+.announce{background:#222;color:white;text-align:center;padding:8px;font-size:12px}
+header{background:var(--y);position:sticky;top:0;z-index:5;padding:14px max(18px,calc((100% - 1180px)/2));display:flex;align-items:center;gap:22px;box-shadow:0 2px 8px #0001}
+.logo{font-size:29px;font-weight:900;letter-spacing:-1.5px;white-space:nowrap}.logo span{color:white}
+.search{display:flex;flex:1;background:white;border-radius:8px;overflow:hidden}.search input{border:0;outline:0;padding:14px;flex:1;min-width:0}.search button{border:0;background:white;padding:0 16px;font-size:20px}
+.cart{background:#222;color:white;border:0;border-radius:8px;padding:12px;font-weight:bold}
+nav{background:white;padding:12px max(18px,calc((100% - 1180px)/2));display:flex;gap:24px;overflow:auto;white-space:nowrap}nav a{color:#555;text-decoration:none;font-size:13px}
+main{max-width:1180px;margin:24px auto;padding:0 18px}.hero{background:linear-gradient(110deg,#202124,#4b5059);border-radius:16px;color:white;padding:38px;display:flex;align-items:center;justify-content:space-between;gap:12px}.hero h1{font-size:clamp(30px,4vw,48px);margin:10px 0}.hero h1 span{color:var(--y)}.hero p{color:#ddd;line-height:1.5}.hero .emoji{font-size:100px}.eyebrow{color:var(--y);font-size:12px;font-weight:bold;letter-spacing:1px}.primary{background:var(--y);border:0;border-radius:8px;padding:13px 17px;font-weight:bold}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0 28px}.benefit{background:white;border:1px solid var(--line);border-radius:10px;padding:16px;font-size:13px}.benefit b{display:block;margin-bottom:5px}.benefit small{color:#707784}
+h2{font-size:23px;margin:28px 0 14px}.cats,.filters{display:flex;flex-wrap:wrap;gap:9px}.cat,.filter{background:white;border:1px solid var(--line);border-radius:30px;padding:10px 14px;font-weight:bold;font-size:12px;cursor:pointer}.cat{border-radius:12px;min-width:110px;text-align:center;padding:15px 10px}.cat span{display:block;font-size:27px;margin-bottom:7px}.active,.cat:hover,.filter:hover{background:var(--y);border-color:var(--y)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:15px}.product{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden}.photo{height:155px;background:linear-gradient(140deg,#f7f7f7,#eceef1);display:grid;place-items:center;font-size:65px;position:relative}.tag{position:absolute;top:10px;left:10px;background:var(--y);padding:5px 7px;border-radius:5px;font-size:10px;font-weight:bold}.info{padding:13px}.catname{font-size:10px;color:#8a9099;text-transform:uppercase;font-weight:bold}.name{font-size:14px;min-height:36px;margin:7px 0}.price{font-size:21px;font-weight:900}.old{font-size:11px;color:#999;text-decoration:line-through;margin-left:5px}.green{color:#16834a;font-size:11px;margin:8px 0 12px}.add{width:100%;background:#222;color:white;border:0;border-radius:7px;padding:11px;font-weight:bold}.promo{background:#fff3a8;border-radius:12px;padding:20px;margin:28px 0}.promo b{font-size:18px}
+footer{background:#222;color:white;text-align:center;padding:28px;font-size:13px}footer p{color:#bbb}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:10;justify-content:flex-end}.overlay.open{display:flex}.drawer{background:white;width:min(420px,100%);height:100%;padding:22px;overflow:auto}.drawerhead{display:flex;justify-content:space-between;align-items:center}.drawerhead h2{margin:0}.close{border:0;padding:9px;border-radius:7px}.line{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}.qty{display:flex;align-items:center;gap:8px}.qty button{background:white;border:1px solid var(--line);border-radius:5px}.total{display:flex;justify-content:space-between;font-weight:bold;font-size:21px;margin:20px 0}.checkout{width:100%;background:var(--y);border:0;padding:14px;border-radius:8px;font-weight:bold}.note{color:#777;font-size:11px;line-height:1.5}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero .emoji{font-size:65px}}
+@media(max-width:560px){header{padding:11px 12px;flex-wrap:wrap;gap:10px}.logo{font-size:24px}.search{order:3;flex-basis:100%}nav{padding:11px 13px;gap:16px}main{padding:0 12px;margin-top:14px}.hero{padding:25px 20px}.hero .emoji{font-size:48px}.hero h1{font-size:30px}.benefits{grid-template-columns:1fr;gap:8px}.benefit{padding:12px}.cat{min-width:calc(33.33% - 7px);flex:1}.grid{gap:9px}.photo{height:120px;font-size:50px}.info{padding:10px}.name{font-size:12px}.price{font-size:18px}.old{display:block;margin:3px 0}.section{font-size:20px}}
+</style></head><body>
+<div class="announce">✨ Bienvenido a YARILEAN · Todo lo que buscas, en un solo lugar</div>
+<header><div class="logo">YARILEAN<span>.</span></div><div class="search"><input id="search" placeholder="Buscar productos, marcas y más..." type="search"><button onclick="render()">⌕</button></div><button class="cart" onclick="openCart()">🛒 Carrito (<span id="count">0</span>)</button></header>
+<nav><a href="#categorias">☰ Categorías</a><a href="#productos">Ofertas</a><a href="#productos">Productos destacados</a><a href="#beneficios">Ayuda</a></nav>
+<main><section class="hero"><div><div class="eyebrow">TU MARKETPLACE FAVORITO</div><h1>Todo lo que buscas,<br><span>en un solo lugar.</span></h1><p>Explora tecnología, moda, hogar, videojuegos y mucho más.</p><button class="primary" onclick="document.getElementById('productos').scrollIntoView({behavior:'smooth'})">DESCUBRIR PRODUCTOS →</button></div><div class="emoji">🛍️</div></section>
+<section class="benefits" id="beneficios"><div class="benefit">🔎 <b>Explora a tu manera</b><small>Encuentra productos por categoría.</small></div><div class="benefit">🛒 <b>Carrito sencillo</b><small>Organiza los productos que te gustan.</small></div><div class="benefit">📱 <b>Compra desde donde quieras</b><small>Diseño adaptable a celular y PC.</small></div></section>
+<h2 id="categorias">Compra por categoría</h2><div class="cats" id="cats"></div>
+<h2 id="productos">Productos destacados</h2><div class="filters" id="filters"></div><div class="grid" id="grid"></div>
+<div class="promo"><b>¡Siempre hay algo nuevo por descubrir!</b><p>Explora el catálogo de YARILEAN y encuentra tus favoritos.</p></div></main>
+<footer><div class="logo">YARILEAN<span>.</span></div><p>Todo lo que buscas, en un solo lugar.</p><small>© 2026 YARILEAN · Catálogo de demostración</small></footer>
+<div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawerhead"><h2>Tu carrito 🛒</h2><button class="close" onclick="closeCart()">Cerrar ✕</button></div><div id="cartItems"></div><div class="total"><span>Total</span><span id="total">$0</span></div><button class="checkout" onclick="alert('Esta es una demostración: todavía no procesa pagos ni pedidos reales.')">Continuar</button><p class="note">Esta versión es demostrativa. No se realizará ningún cobro.</p></aside></div>
 <script>
-const products=[
-{id:1,name:"Audífonos inalámbricos",cat:"Tecnología",price:15990,old:19990,emoji:"🎧",tag:"OFERTA"},
-{id:2,name:"Zapatillas urbanas",cat:"Ropa",price:29990,old:34990,emoji:"👟",tag:"POPULAR"},
-{id:3,name:"Smartwatch deportivo",cat:"Tecnología",price:24990,old:0,emoji:"⌚",tag:"NOVEDAD"},
-{id:4,name:"Mochila multiuso",cat:"Accesorios",price:18990,old:22990,emoji:"🎒",tag:"OFERTA"},
-{id:5,name:"Lámpara de escritorio",cat:"Hogar",price:12990,old:0,emoji:"💡",tag:""},
-{id:6,name:"Polerón clásico",cat:"Ropa",price:21990,old:25990,emoji:"🧥",tag:"POPULAR"},
-{id:7,name:"Control para videojuegos",cat:"Videojuegos",price:27990,old:0,emoji:"🎮",tag:"NOVEDAD"},
-{id:8,name:"Botella reutilizable",cat:"Hogar",price:8990,old:10990,emoji:"🥤",tag:"OFERTA"}
-];
-let active="Todos",cart={};
-const money=n=>"$"+n.toLocaleString("es-CL");
-function renderCategories(){const cats=["Todos",...new Set(products.map(p=>p.cat))];document.getElementById("categories").innerHTML=cats.map(c=>`<button class="chip ${active===c?'active':''}" onclick="setCategory('${c}')">${c}</button>`).join("")}
-function setCategory(c){active=c;renderCategories();renderProducts()}
-function renderProducts(){const q=document.getElementById("search").value.toLowerCase();const list=products.filter(p=>(active==="Todos"||p.cat===active)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));document.getElementById("productGrid").innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo">${p.emoji}</div><div class="pinfo">${p.tag?`<span class="tag">${p.tag}</span>`:""}<div class="pname">${p.name}</div><div class="price">${money(p.price)} ${p.old?`<span class="old">${money(p.old)}</span>`:""}</div><div class="shipping">✓ Disponible en catálogo demo</div><button class="add" onclick="addToCart(${p.id})">Agregar al carrito</button></div></article>`).join(""):'<div class="empty">No encontramos productos. Prueba otra búsqueda.</div>'}
-function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart()}
-function updateCart(){const count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("cartCount").textContent=count;document.getElementById("cartItems").innerHTML=count?products.filter(p=>cart[p.id]).map(p=>`<div class="cartline"><div><b>${p.name}</b><br>${money(p.price)} c/u</div><div class="qty"><button onclick="changeQty(${p.id},-1)">−</button>${cart[p.id]}<button onclick="changeQty(${p.id},1)">+</button></div></div>`).join(""):'<p>Tu carrito está vacío.</p>';const total=products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);document.getElementById("cartTotal").textContent=money(total)}
-function changeQty(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];updateCart()}
-function openCart(){document.getElementById("overlay").classList.add("open")}
-function closeCart(){document.getElementById("overlay").classList.remove("open")}
-document.getElementById("search").addEventListener("input",renderProducts);
-renderCategories();renderProducts();updateCart();
-</script>
-</body>
-</html>
+const data=[
+[1,"Audífonos inalámbricos","Tecnología",15990,19990,"🎧","OFERTA"],[2,"Zapatillas urbanas","Ropa",29990,34990,"👟","DESTACADO"],[3,"Reloj inteligente","Tecnología",24990,0,"⌚","NOVEDAD"],[4,"Mochila multiuso","Accesorios",18990,22990,"🎒","OFERTA"],[5,"Lámpara de escritorio","Hogar",12990,0,"💡",""],[6,"Polerón clásico","Ropa",21990,25990,"🧥","POPULAR"],[7,"Control para videojuegos","Videojuegos",27990,0,"🎮","NOVEDAD"],[8,"Botella reutilizable","Hogar",8990,10990,"🥤","OFERTA"],[9,"Cámara instantánea","Tecnología",45990,0,"📷","NOVEDAD"],[10,"Gafas de sol","Accesorios",11990,14990,"🕶️","OFERTA"],[11,"Pelota deportiva","Deportes",9990,0,"⚽",""],[12,"Silla de escritorio","Hogar",69990,79990,"🪑","DESTACADO"]];
+const icons={"Todos":"✨","Tecnología":"📱","Ropa":"👕","Accesorios":"🎒","Hogar":"🏠","Videojuegos":"🎮","Deportes":"⚽"};let active="Todos",cart={};const money=n=>"$"+n.toLocaleString("es-CL");
+function categories(){let cs=["Todos",...new Set(data.map(p=>p[2]))];document.getElementById("cats").innerHTML=cs.map(c=>`<button class="cat ${active===c?'active':''}" onclick="setCat('${c}')"><span>${icons[c]}</span>${c}</button>`).join("");document.getElementById("filters").innerHTML=cs.map(c=>`<button class="filter ${active===c?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("")}
+function setCat(c){active=c;categories();render()}
+function render(){let q=document.getElementById("search").value.toLowerCase(),list=data.filter(p=>(active==="Todos"||p[2]===active)&&(p[1].toLowerCase().includes(q)||p[2].toLowerCase().includes(q)));document.getElementById("grid").innerHTML=list.length?list.map(p=>`<article class="product"><div class="photo">${p[6]?`<span class="tag">${p[6]}</span>`:""}${p[5]}</div><div class="info"><div class="catname">${p[2]}</div><div class="name">${p[1]}</div><div class="price">${money(p[3])}${p[4]?` <span class="old">${money(p[4])}</span>`:""}</div><div class="green">✓ Producto de catálogo demo</div><button class="add" onclick="add(${p[0]})">AGREGAR AL CARRITO</button></div></article>`).join(""):'<div style="grid-column:1/-1;background:white;padding:30px;text-align:center">No encontramos productos para esa búsqueda.</div>'}
+function add(id){cart[id]=(cart[id]||0)+1;update();openCart()}function change(id,n){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];update()}
+function update(){let count=Object.values(cart).reduce((a,b)=>a+b,0);document.getElementById("count").textContent=count;document.getElementById("cartItems").innerHTML=count?data.filter(p=>cart[p[0]]).map(p=>`<div class="line"><div><b>${p[1]}</b><br>${money(p[3])} c/u</div><div class="qty"><button onclick="change(${p[0]},-1)">−</button>${cart[p[0]]}<button onclick="change(${p[0]},1)">+</button></div></div>`).join(""):"<p>Tu carrito está vacío.</p>";document.getElementById("total").textContent=money(data.reduce((s,p)=>s+p[3]*(cart[p[0]]||0),0))}
+function openCart(){document.getElementById("overlay").classList.add("open")}function closeCart(){document.getElementById("overlay").classList.remove("open")}
+document.getElementById("search").addEventListener("input",render);categories();render();update();
+</script></body></html>
